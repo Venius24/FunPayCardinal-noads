@@ -217,7 +217,15 @@ def announcements_loop(crd: Cardinal):
 
 
 def main(crd: Cardinal):
-    Thread(target=announcements_loop, args=(crd,), daemon=True).start()
+    # ОТКЛЮЧЕНО владельцем 2026-12-29: этот поток раз в 10 минут тянет JSON из
+    # чужого GitHub Gist (cfd2177869feab9e64ab62918f708389, Gist автора форка
+    # sidor0912) и шлёт из него текст/фото/инлайн-кнопки с произвольными
+    # ссылками в личный Telegram-чат владельца от имени его же бота, причём
+    # тип important_announcement идёт в обход отключённых в боте уведомлений,
+    # а pin=true закрепляет сообщение. Этим объяснялась реклама "Куплю USDT",
+    # закреплённая в чате. См. НАХОДКА_АНОНСЫ_CARDINAL.md.
+    return
+    # Thread(target=announcements_loop, args=(crd,), daemon=True).start()
 
 
 BIND_TO_POST_INIT = [main]
